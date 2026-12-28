@@ -2,14 +2,10 @@
 
 module cputop(
     input wire clk,
+    input wire rst,
     input wire [7:0] gpi,
     output wire [7:0] gpo
     );
-    
-    reg rst = 1'b1;
-    always @(posedge clk) begin
-        rst <= 1'b0;
-    end
     
     wire [31:0] instr;
     wire [2:0] d_op, rx_op, ry_op;
