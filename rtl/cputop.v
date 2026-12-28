@@ -10,7 +10,7 @@ module cputop(
     wire [31:0] instr;
     wire [2:0] d_op, rx_op, ry_op;
     wire [1:0] pc_op, alu_op;
-    wire imm_op, rd_op, pc_jmp, cmp_res;
+    wire imm_op, rd_op, pc_jmp, cmp_res, mem_we;
     wire [7:0] imm, pc_inc, pc_nxt, pc_addr;
     wire [7:0] rx_data, ry_data, alu_res, imm_mux_out, rd_data, d_mem_data;
     
@@ -20,11 +20,16 @@ module cputop(
     assign ry_op = instr[14:12];
     assign imm_op = instr[15];
     assign rx_op = instr[18:16];
+    assign mem_we = instr[19];
     assign alu_op = instr[21:20];
     assign pc_op = instr[25:24];
     
-    d_mem data_memory (
+    d_mem dmem_unit (
         .address(alu_res),
+        .clk(clk),
+        .we(mem_we),
+        .rst(rst),
+        .wdata(ry_data),
         .data(d_mem_data)
     );
     
@@ -79,7 +84,7 @@ module cputop(
         .gpo(gpo)
     );
     
-    i_mem instr_memory (
+    i_mem imem_unit (
         .address(pc_addr),
         .data(instr)
     );
