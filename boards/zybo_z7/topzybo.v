@@ -3,6 +3,7 @@
 module topzybo(
     input wire clk100,
     input wire [3:0] sw,
+    input wire btn0,
     output wire [3:0] led
     );
     
@@ -16,6 +17,7 @@ module topzybo(
     
     cputop cpu (
         .clk(clk),
+        .rst(btn0),
         .gpi({4'b0000, sw}),
         .gpo(gpo)
     );
